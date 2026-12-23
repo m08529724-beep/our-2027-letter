@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سما ونجومنا — 2027</title>
+  <title>2027 — قلب من النجوم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,40 +13,372 @@
       min-height: 100vh;
       font-family: 'Cairo', system-ui, sans-serif;
       background:
-        radial-gradient(circle at 20% 15%, rgba(255, 190, 110, 0.16), transparent 40%),
-        radial-gradient(circle at 80% 75%, rgba(255, 107, 157, 0.18), transparent 45%),
-        linear-gradient(180deg, #090514 0%, #1d0e3b 52%, #4a1e4a 100%);
-      color: #fff;
+        radial-gradient(circle at 18% 18%, rgba(255, 165, 205, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 78%, rgba(125, 185, 255, 0.18), transparent 48%),
+        linear-gradient(165deg, #070512 0%, #160c2e 52%, #2b123a 100%);
+      color: #fff6fb;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px 16px 88px;
+      padding: 22px 14px 92px;
       overflow-x: hidden;
     }
 
-    #twinkle-canvas {
+    #sky-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
     }
 
-    .screen {
+    .box {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 420px;
-      text-align: center;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 232, 185, 0.22);
+      border: 1px solid rgba(255, 210, 232, 0.22);
       border-radius: 30px;
       padding: 28px 20px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     }
 
     .hidden { display: none; }
 
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffd782;
+      background: rgba(255, 215, 130, 0.12);
+      border: 1px solid rgba(255, 215, 130, 0.3);
+      margin-bottom: 12px;
+    }
+
     h1 {
       font-family: 'Amiri', serif;
-      
+      font-size: 33px;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      font-size: 14px;
+      color: #e2c8d8;
+      margin-bottom: 18px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 215, 130, 0.35);
+      background: rgba(9, 6, 20, 0.65);
+      color: #fff;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff85b3, #ffd166);
+      color: #1b0b24;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(255, 133, 179, 0.25);
+    }
+
+    .err {
+      color: #ff9cb8;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-height: 22px;
+      margin-top: 10px;
+    }
+
+    .heart-stage {
+      position: relative;
+      width: 310px;
+      height: 280px;
+      margin: 12px auto 16px;
+    }
+
+    .heart-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    #heart-shape {
+      transition: opacity 0.9s ease;
+      filter: drop-shadow(0 0 18px rgba(255, 125, 175, 0.65));
+    }
+
+    .star {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: none;
+      border: none;
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .star:hover { transform: translate(-50%, -50%) scale(1.18); }
+
+    .star.on {
+      color: #ffd166;
+      text-shadow: 0 0 16px #ffd166, 0 0 30px rgba(255, 133, 179, 0.85);
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+
+    .msg-card {
+      background: rgba(8, 5, 18, 0.45);
+      border: 1px solid rgba(255, 220, 236, 0.16);
+      border-radius: 20px;
+      padding: 14px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .ending {
+      animation: pop 0.55s ease;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ending-title {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      color: #ffd8e8;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .row { display: flex; gap: 10px; }
+    .row .btn { padding: 12px; font-size: 15px; }
+
+    .done-msg {
+      margin-top: 12px;
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: #ffe29a;
+    }
+
+    .audio-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: rgba(12, 8, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .audio-dock button {
+      border: none;
+      background: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas"></canvas>
+
+  <section class="box" id="lock-view">
+    <div class="badge">2027 • EDITION</div>
+    <h1>سما فيها 10 نجوم<br>بتستنى لمستك</h1>
+    <p class="sub">اكتبي الرقم السري عشان تفتحي القلب</p>
+    <input class="pass-input" id="pass" type="password" inputmode="numeric" placeholder="0000" maxlength="6" />
+    <button class="btn" id="unlock-btn">افتح السما ✨</button>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section class="box hidden" id="main-view">
+    <div class="badge" id="counter">0 / 10 نجوم مضيئة</div>
+    <h1>كمّلي القلب</h1>
+
+    <div class="heart-stage">
+      <svg viewBox="0 0 310 280">
+        <defs>
+          <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff77ad" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#ffd166" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <polygon id="heart-shape" points="" fill="url(#hg)" stroke="#ffd166" stroke-width="2.2" opacity="0" />
+      </svg>
+      <div id="stars"></div>
+    </div>
+
+    <div class="msg-card" id="msg">دوسي على أي نجمة واقرأي الرسالة ✦</div>
+
+    <div class="ending hidden" id="ending">
+      <div class="ending-title">اكتمل القلب ❤️<br>يا رب في 2027 نكون مبسوطين سوا؟</div>
+      <div class="row">
+        <button class="btn" onclick="confirmWish()">أكيد</button>
+        <button class="btn" onclick="confirmWish()">طبعًا</button>
+      </div>
+      <div class="done-msg hidden" id="done-msg">كل سنة وإحنا مبسوطين سوا 🌟</div>
+    </div>
+  </section>
+
+  <div class="audio-dock">
+    <button id="audio-btn">🎵 موسيقى: متوقفة</button>
+  </div>
+
+  <script>
+    const PASSCODE = "0000";
+
+    const notesText = [
+      "أول نجمة: بداية هادية وراحة بال من أول يوم.",
+      "تاني نجمة: ضحكة حلوة تهوّن أي تعب.",
+      "تالت نجمة: تفاصيل صغيرة بتفضل في القلب.",
+      "رابع نجمة: لحظات صافية من غير استعجال.",
+      "خامس نجمة: أخبار تفرحك وتطمنك.",
+      "سادس نجمة: خطوات ثابتة نحو اللي بتحلم بيه.",
+      "سابع نجمة: ونس وسكينة في كل مكان.",
+      "تامن نجمة: أيام أخف وأقرب للخير.",
+      "تاسع نجمة: نكون مبسوطين سوا دايمًا.",
+      "عاشر نجمة: وختامها نور وامتنان."
+    ];
+
+    const pts = [
+      [155, 68], [206, 32], [260, 54], [284, 110], [254, 172],
+      [155, 250], [56, 172], [26, 110], [50, 54], [104, 32]
+    ];
+
+    const poly = document.getElementById("heart-shape");
+    poly.setAttribute("points", pts.map(p => p.join(",")).join(" "));
+
+    const starsWrap = document.getElementById("stars");
+    const lit = new Set();
+
+    function unlock() {
+      const val = document.getElementById("pass").value.trim();
+      if (val === PASSCODE) {
+        document.getElementById("lock-view").classList.add("hidden");
+        document.getElementById("main-view").classList.remove("hidden");
+      } else {
+        document.getElementById("err").textContent = "الباسورد غلط.. جربي 0000";
+      }
+    }
+
+    document.getElementById("unlock-btn").addEventListener("click", unlock);
+    document.getElementById("pass").addEventListener("keydown", e => {
+      if (e.key === "Enter") unlock();
+    });
+
+    pts.forEach(([x, y], i) => {
+      const b = document.createElement("button");
+      b.className = "star";
+      b.textContent = "★";
+      b.style.left = x + "px";
+      b.style.top = y + "px";
+      b.addEventListener("click", () => {
+        b.classList.add("on");
+        lit.add(i);
+        document.getElementById("counter").textContent = `${lit.size} / 10 نجوم مضيئة`;
+        document.getElementById("msg").textContent = notesText[i];
+        if (lit.size === pts.length) {
+          poly.setAttribute("opacity", "1");
+          document.getElementById("ending").classList.remove("hidden");
+        }
+      });
+      starsWrap.appendChild(b);
+    });
+
+    function confirmWish() {
+      document.getElementById("done-msg").classList.remove("hidden");
+    }
+
+    const canvas = document.getElementById("sky-canvas");
+    const ctx = canvas.getContext("2d");
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    resize();
+    addEventListener("resize", resize);
+
+    const starsBg = Array.from({ length: 70 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 0.7 + Math.random() * 2,
+      t: Math.random() * Math.PI * 2
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of starsBg) {
+        s.t += 0.025;
+        const a = 0.2 + 0.7 * Math.abs(Math.sin(s.t));
+        ctx.fillStyle = `rgba(255, 244, 224, ${a})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    let ctxAudio = null, timer = null, on = false;
+    document.getElementById("audio-btn").addEventListener("click", e => {
+      const freqs = [523.25, 659.25, 783.99, 880, 783.99, 659.25];
+      let idx = 0;
+      if (!on) {
+        on = true;
+        e.target.textContent = "🎵 موسيقى: شغالة";
+        const play = () => {
+          if (!ctxAudio) ctxAudio = new (AudioContext || webkitAudioContext)();
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freqs[idx++ % freqs.length];
+          gain.gain.setValueAtTime(0.001, ctxAudio.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.035, ctxAudio.currentTime + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 1.3);
+          osc.connect(gain);
+          gain.connect(ctxAudio.destination);
+          osc.start();
+          osc.stop(ctxAudio.currentTime + 1.35);
+        };
+        play();
+        timer = setInterval(play, 1250);
+      } else {
+        on = false;
+        e.target.textContent = "🎵 موسيقى: متوقفة";
+        clearInterval(timer);
+      }
+    });
+  </script>
+</body>
+</html>
