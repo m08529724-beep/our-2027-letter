@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سما ونجومنا — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 190, 110, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(255, 107, 157, 0.18), transparent 45%),
+        linear-gradient(180deg, #090514 0%, #1d0e3b 52%, #4a1e4a 100%);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px 88px;
+      overflow-x: hidden;
+    }
+
+    #twinkle-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 232, 185, 0.22);
+      border-radius: 30px;
+      padding: 28px 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hidden { display: none; }
+
+    h1 {
+      font-family: 'Amiri', serif;
+      
